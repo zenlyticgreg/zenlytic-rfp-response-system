@@ -585,16 +585,16 @@ const RFPResponseApp = () => {
   const CitationBadge = ({ citation, index }: { citation: Citation; index: number }) => (
     <div className={`inline-flex items-center px-2 py-1 rounded-md text-xs font-medium mr-2 mb-2 ${
       citation.verified 
-        ? 'bg-green-100 text-green-800 border border-green-200' 
-        : 'bg-yellow-100 text-yellow-800 border border-yellow-200'
+        ? 'bg-green-800 text-green-100 border border-green-600' 
+        : 'bg-yellow-800 text-yellow-100 border border-yellow-600'
     }`}>
       <BookOpen className="h-3 w-3 mr-1" />
       <span>[{index}] {citation.document}</span>
       {citation.reference && (
-        <span className="ml-1 text-gray-600">: {citation.reference}</span>
+        <span className="ml-1 text-gray-300">: {citation.reference}</span>
       )}
       {citation.verified && (
-        <CheckCircle className="h-3 w-3 ml-1 text-green-600" />
+        <CheckCircle className="h-3 w-3 ml-1 text-green-400" />
       )}
     </div>
   );
@@ -603,7 +603,7 @@ const RFPResponseApp = () => {
     const isExpanded = expandedResponse === response.id;
     
     return (
-      <div className="bg-white rounded-lg shadow hover:shadow-lg transition-all duration-200">
+      <div className="rounded-lg shadow hover:shadow-lg transition-all duration-200" style={{ backgroundColor: '#0a5a4a' }}>
         <div className="p-6">
           {/* Header */}
           <div className="flex items-start justify-between mb-3">
@@ -628,7 +628,7 @@ const RFPResponseApp = () => {
                   </span>
                 )}
               </div>
-              <h3 className="text-sm font-semibold text-gray-900">{response.question}</h3>
+              <h3 className="text-sm font-semibold text-white">{response.question}</h3>
             </div>
             <div className="flex items-center space-x-2">
               <button
@@ -653,7 +653,7 @@ const RFPResponseApp = () => {
           </div>
 
           {/* Answer */}
-          <div className="prose prose-sm max-w-none text-gray-700 text-left">
+          <div className="prose prose-sm max-w-none text-white text-left">
             {response.formattedAnswer ? (
               <div>
                 {response.formattedAnswer.split('\n').map((line: string, idx: number) => (
@@ -691,8 +691,8 @@ const RFPResponseApp = () => {
 
           {/* Citations Section */}
           {response.citations && response.citations.length > 0 && (
-            <div className={`mt-4 pt-4 border-t border-gray-200 ${isExpanded ? '' : 'hidden'}`}>
-              <h4 className="text-xs font-semibold text-gray-700 mb-2 flex items-center">
+            <div className={`mt-4 pt-4 border-t border-gray-600 ${isExpanded ? '' : 'hidden'}`}>
+              <h4 className="text-xs font-semibold text-white mb-2 flex items-center">
                 <BookOpen className="h-3 w-3 mr-1" />
                 Citations & Sources
               </h4>
@@ -743,16 +743,16 @@ const RFPResponseApp = () => {
 
   // Rest of the component remains the same, but using ResponseCard for display
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen" style={{ backgroundColor: '#09493D' }}>
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 shadow-sm">
+      <div className="border-b border-gray-600 shadow-sm" style={{ backgroundColor: '#09493D' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center space-x-3">
-              <Shield className="h-8 w-8 text-blue-600" />
+              <Shield className="h-8 w-8 text-white" />
               <div>
-                <h1 className="text-xl font-bold text-gray-900">RFP & Security Response System</h1>
-                <p className="text-xs text-gray-500">With Citation Tracking</p>
+                <h1 className="text-xl font-bold text-white">RFP & Security Response System</h1>
+                <p className="text-xs text-gray-300">With Citation Tracking</p>
               </div>
             </div>
             <div className="flex space-x-2">
@@ -773,22 +773,22 @@ const RFPResponseApp = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left Panel - Sources (same as before) */}
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-lg shadow">
-              <div className="px-6 py-4 border-b border-gray-200 bg-gray-50">
-                <h2 className="text-lg font-semibold text-gray-900">Knowledge Sources</h2>
-                <p className="text-xs text-gray-500 mt-1">Documents will be matched to citations</p>
+            <div className="rounded-lg shadow" style={{ backgroundColor: '#0a5a4a' }}>
+              <div className="px-6 py-4 border-b border-gray-600" style={{ backgroundColor: '#0d6b5a' }}>
+                <h2 className="text-lg font-semibold text-white">Knowledge Sources</h2>
+                <p className="text-xs text-gray-300 mt-1">Documents will be matched to citations</p>
               </div>
               
               {/* File Upload Section */}
-              <div className="p-4 border-b border-gray-200">
+              <div className="p-4 border-b border-gray-600">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-sm font-medium text-gray-700 flex items-center">
+                  <h3 className="text-sm font-medium text-white flex items-center">
                     <FileText className="h-4 w-4 mr-2" />
                     Documents ({sources.files.length})
                   </h3>
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    className="text-blue-600 hover:text-blue-700 text-sm font-medium"
+                    className="text-blue-300 hover:text-blue-200 text-sm font-medium"
                     title="Add documents"
                   >
                     + Add
@@ -805,13 +805,13 @@ const RFPResponseApp = () => {
                 />
                 <div className="space-y-2 max-h-48 overflow-y-auto">
                   {sources.files.map(file => (
-                    <div key={file.id} className="flex items-center justify-between p-2 bg-gray-50 rounded hover:bg-gray-100">
+                    <div key={file.id} className="flex items-center justify-between p-2 rounded hover:bg-gray-700" style={{ backgroundColor: '#0d6b5a' }}>
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm text-gray-900 truncate flex items-center">
-                          <CheckCircle className="h-3 w-3 mr-1 text-green-500" />
+                        <p className="text-sm text-white truncate flex items-center">
+                          <CheckCircle className="h-3 w-3 mr-1 text-green-400" />
                           {file.name}
                         </p>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-gray-300">
                           {file.type === 'excel' && file.content?.metadata ? 
                             `${file.content.metadata.sheets.length} sheets` :
                            file.type === 'document' && file.content?.sections ?
@@ -835,15 +835,15 @@ const RFPResponseApp = () => {
               </div>
 
               {/* Websites Section */}
-              <div className="p-4 border-b border-gray-200">
+              <div className="p-4 border-b border-gray-600">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-sm font-medium text-gray-700 flex items-center">
+                  <h3 className="text-sm font-medium text-white flex items-center">
                     <Globe className="h-4 w-4 mr-2" />
                     Websites ({sources.websites.length})
                   </h3>
                   <button
                     onClick={() => setShowUrlInput(!showUrlInput)}
-                    className="text-blue-600 hover:text-blue-700 text-sm font-medium"
+                    className="text-blue-300 hover:text-blue-200 text-sm font-medium"
                     title="Add website URL"
                   >
                     + Add URL
@@ -1252,7 +1252,7 @@ const RFPResponseApp = () => {
           {/* Right Panel - Q&A Interface */}
           <div className="lg:col-span-2">
             {/* Question Input */}
-            <div className="bg-white rounded-lg shadow mb-4 p-6">
+            <div className="rounded-lg shadow mb-4 p-6" style={{ backgroundColor: '#0a5a4a' }}>
               <div className="flex space-x-2">
                 <input
                   type="text"
@@ -1260,7 +1260,8 @@ const RFPResponseApp = () => {
                   onChange={(e) => setCurrentQuestion(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && !loading && handleSubmitQuestion()}
                   placeholder="Ask a security or compliance question..."
-                  className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="flex-1 px-4 py-2 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-400"
+                  style={{ backgroundColor: '#0d6b5a' }}
                   disabled={loading}
                 />
                 <button
